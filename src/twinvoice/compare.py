@@ -255,6 +255,8 @@ def _check_value(v: Value, vt: VisualText, tol: Decimal) -> tuple[str, str]:
             if len(digits) >= 10 and digits in re.sub(r"\D", "", vt.collapsed):
                 status = "match"
         return status, ""
+    if v.kind == "street":
+        return vt.find_street(v.value), ""
     if v.kind == "name":
         if v.key.startswith("line_"):
             return vt.find_line_item(v.value), ""

@@ -6,6 +6,26 @@ from twinvoice.textmatch import VisualText, date_variants, number_values
 
 
 @pytest.mark.parametrize(
+    ("visual", "structured", "expected"),
+    [
+        ("Adresse: Gartenstraße 42, Berlin", "Gartenstraße 42", "match"),
+        ("Gartenstraße\n42", "Gartenstraße   42", "match"),
+        ("Gartenstr. 42", "Gartenstraße 42", "tolerated"),
+        ("Gartenstraße 42", "Gartenstr. 42", "tolerated"),
+        ("Gartenstrasse 42", "Gartenstraße 42", "match"),
+        ("Garten Str. 42", "Garten Straße 42", "tolerated"),
+        ("Gartenstraße 420", "Gartenstraße 42", "missing"),
+        ("Gartenstraße 42a", "Gartenstraße 42", "missing"),
+        ("Andere Straße 42", "Gartenstraße 42", "missing"),
+        ("Gartenstraße 4 2", "Gartenstraße 42", "missing"),
+        ("Gartenstraße 42", "", "missing"),
+    ],
+)
+def test_find_street(visual, structured, expected):
+    assert VisualText(visual).find_street(structured) == expected
+
+
+@pytest.mark.parametrize(
     ("token", "expected"),
     [
         ("1.234,50", {D("1234.50")}),

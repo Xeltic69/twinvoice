@@ -227,6 +227,19 @@ class VisualText:
             return "tolerated"
         return "missing"
 
+    def find_street(self, value: str) -> str:
+        """Compare a street line, accepting whitespace and Str./Straße variants."""
+        if not value.strip():
+            return "missing"
+        if self.has_word(value):
+            return "match"
+        # Keep word/house-number boundaries: 42 must not match 420 or 42a.
+        street = re.sub(r"str\.(?=\s|$)", "strasse", _fold(value))
+        street = re.sub(r"\s+", " ", street).strip()
+        visual = re.sub(r"str\.(?=\s|$)", "strasse", self.folded)
+        pattern = r"(?<!\w)" + re.escape(street) + r"(?!\w)"
+        return "tolerated" if re.search(pattern, visual) else "missing"
+
     def find_name(self, value: str) -> str:
         if self.has_word(value):
             return "match"

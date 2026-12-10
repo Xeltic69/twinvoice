@@ -131,6 +131,7 @@ input or usage error.
 | Invoice number | BT-1 | §14(4) Nr. 4 | whole word, letter-spaced text accepted |
 | Issue date, delivery date, invoicing period, due date | BT-2, BT-72, BT-73/74, BT-9 | §14(4) Nr. 3, 6 | `15.03.2026`, `15.3.26`, `2026-03-15`, `15/03/2026`, `15. März 2026`, `March 15, 2026`, `15 mars 2026`, ... |
 | Seller / buyer name, post code, city | BT-27, BT-44, BT-38, BT-53, BT-37, BT-52 | §14(4) Nr. 1 | case-insensitive; transliteration (ä→ae) and punctuation differences are `tolerated` |
+| Seller street (first address line) | BT-35 | §14(4) Nr. 1 | whitespace collapsed; `Str.`/`Straße` differences are `tolerated`; house numbers must match |
 | Seller VAT id, tax number; buyer VAT id | BT-31, BT-32, BT-48 | §14(4) Nr. 2, §14a | spaces, dots and slashes ignored |
 | Payee IBAN | BT-84 | - | spaces ignored |
 | Per VAT rate: taxable amount, rate, tax amount | BT-116, BT-119, BT-117 | §14(4) Nr. 7, 8 | `1.234,50`, `1,234.50`, `1 234,50`, `1'234.50`; rounding within `--tolerance` is `tolerated` |
@@ -232,7 +233,9 @@ misses (see Limitations). Issuer mode on the same corpus: 97 identical, 19 toler
 - Text extraction relies on pypdf. Unusual font encodings can produce garbled text, which then shows
   up as `missing` values.
 - Only CII. UBL attachments and non-ZUGFeRD hybrid formats are `unverifiable`.
-- No address lines (street) or quantities are compared yet. Line items: only names, first 50 lines.
+- The seller's first street address line is compared, with whitespace and `Str.`/`Straße`
+  normalization. Additional address lines, the buyer's street and quantities are not compared yet.
+  Line items: only names, first 50 lines.
 - The reverse VAT-id scan only knows labelled lines and the German `DE` + 9 digit format.
 - Dates are read only in format 102 (`CCYYMMDD`).
 - The legal mapping (which values are critical, what counts as tolerated) is our reading of

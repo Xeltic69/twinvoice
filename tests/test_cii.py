@@ -14,6 +14,7 @@ def test_parse_base_values():
     assert vals["issue_date"] == "2026-03-15"
     assert vals["seller_vat_id"] == "DE123456789"
     assert vals["seller_tax_number"] == "143/123/45678"
+    assert vals["seller_street"] == "Beispielweg 7"
     assert vals["vat_1_amount"] == "190.00"
     assert vals["grand_total"] == "1404.00"
     assert inv.ibans == {"DE89370400440532013000"}
