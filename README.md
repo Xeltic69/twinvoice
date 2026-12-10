@@ -1,6 +1,10 @@
 # twinvoice
 
 [![CI](https://github.com/Xeltic69/twinvoice/actions/workflows/ci.yml/badge.svg)](https://github.com/Xeltic69/twinvoice/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Xeltic69/twinvoice?sort=semver)](https://github.com/Xeltic69/twinvoice/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Language](https://img.shields.io/github/languages/top/Xeltic69/twinvoice)
+[![Last commit](https://img.shields.io/github/last-commit/Xeltic69/twinvoice)](https://github.com/Xeltic69/twinvoice/commits/main)
 
 **Status: alpha (v0.1.0).** Not legal or tax advice.
 
