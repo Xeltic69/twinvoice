@@ -227,6 +227,45 @@
       "verdict": "unverifiable",
       "fields": {},
       "conflicts": []
+    },
+    {
+      "id": "seller_street_abbreviated",
+      "description": "Seller street comparison: tolerated; house-number boundaries preserved",
+      "xml": "seller_street.xml",
+      "text": "seller_street_abbreviated.txt",
+      "mode": "issuer",
+      "tolerance": "0.01",
+      "verdict": "tolerated",
+      "fields": {
+        "seller_street": "tolerated"
+      },
+      "conflicts": []
+    },
+    {
+      "id": "seller_street_changed",
+      "description": "Seller street comparison: missing; house-number boundaries preserved",
+      "xml": "seller_street.xml",
+      "text": "seller_street_changed.txt",
+      "mode": "issuer",
+      "tolerance": "0.01",
+      "verdict": "deviating",
+      "fields": {
+        "seller_street": "missing"
+      },
+      "conflicts": []
+    },
+    {
+      "id": "seller_street_missing",
+      "description": "Seller street comparison: missing; house-number boundaries preserved",
+      "xml": "seller_street.xml",
+      "text": "seller_street_missing.txt",
+      "mode": "issuer",
+      "tolerance": "0.01",
+      "verdict": "deviating",
+      "fields": {
+        "seller_street": "missing"
+      },
+      "conflicts": []
     }
   ]
 }

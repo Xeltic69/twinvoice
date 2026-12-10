@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+- Compare the seller's first street address line (BT-35), accepting whitespace and
+  `Str.`/`Straße` variants and reporting missing or changed streets.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added

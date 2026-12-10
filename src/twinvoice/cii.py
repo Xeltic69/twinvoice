@@ -188,6 +188,15 @@ def parse_cii(data: bytes) -> Invoice:
             "§14(4) Nr. 1",
         )
         addr = party + "/PostalTradeAddress"
+        if role == "Seller":
+            add(
+                "seller_street",
+                "Seller street address",
+                "street",
+                _text(root, addr + "/LineOne"),
+                "BT-35",
+                "§14(4) Nr. 1",
+            )
         add(
             f"{prefix}_postcode",
             f"{role} post code",
