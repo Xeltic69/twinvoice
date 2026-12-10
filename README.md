@@ -150,13 +150,13 @@ Reverse scan of the visual text:
 from twinvoice import check_pdf, compare
 
 report = check_pdf("invoice.pdf", mode="recipient", tolerance="0.01")
-print(report.verdict)               # identical | tolerated | deviating | unverifiable
-for f in report.fields:             # FieldResult(key, label, bt, ustg, kind, value, status, critical, ...)
+print(report.verdict)  # identical | tolerated | deviating | unverifiable
+for f in report.fields:  # FieldResult(key, label, bt, ustg, kind, value, status, critical, ...)
     if f.status != "match":
         print(f.bt, f.label, f.value, f.status)
-for c in report.conflicts:          # Conflict(kind, value, line)
+for c in report.conflicts:  # Conflict(kind, value, line)
     print(c.kind, c.value)
-data = report.to_dict()             # JSON-ready
+data = report.to_dict()  # JSON-ready
 
 # Without a PDF: XML bytes + visual text you extracted or rendered yourself
 report = compare(xml_bytes, visual_text, mode="issuer")
