@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "twinvoice"
+version = "0.3.3"
+description = "Check that the visible PDF of a ZUGFeRD / Factur-X hybrid e-invoice shows the same VAT data as its embedded CII XML"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Xeltic69 and contributors" }]
+keywords = ["ZUGFeRD", "Factur-X", "e-invoice", "XRechnung", "EN 16931", "CII", "PDF", "VAT", "UStG"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Natural Language :: German",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Topic :: Office/Business",
+]
+dependencies = ["pypdf>=4.0", "defusedxml>=0.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "hypothesis>=6.100"]
+
+[project.scripts]
+twinvoice = "twinvoice.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Xeltic69/twinvoice"
+Issues = "https://github.com/Xeltic69/twinvoice/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/twinvoice"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "RUF"]
+ignore = ["S101", "UP007"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

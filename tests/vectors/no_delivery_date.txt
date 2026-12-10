@@ -1,0 +1,18 @@
+Müller Bürotechnik GmbH · Beispielweg 7 · 80331 München
+Kunde AG
+Musterstraße 1
+10115 Berlin
+RECHNUNG
+Rechnungsnummer: RE-2026-0042
+Rechnungsdatum: 15.03.2026
+Pos. Bezeichnung Menge Einzelpreis Gesamt USt
+1 Wartungsvertrag Druckerflotte 1 1.000,00 € 1.000,00 € 19 %
+2 Fachbuch Netzwerktechnik 2 100,00 € 200,00 € 7 %
+Nettobetrag 1.200,00 €
+USt 19 % auf 1.000,00 € 190,00 €
+USt 7 % auf 200,00 € 14,00 €
+Umsatzsteuer gesamt 204,00 €
+Gesamtbetrag 1.404,00 €
+Zahlbar bis 14.04.2026 ohne Abzug.
+IBAN: DE89 3704 0044 0532 0130 00
+Steuernummer 143/123/45678 · USt-IdNr. DE 123 456 789

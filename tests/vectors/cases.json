@@ -1,0 +1,232 @@
+{
+  "description": "twinvoice golden vectors: CII XML + visual text -> expected verdict. Fields not listed under 'fields' must be 'match'.",
+  "cases": [
+    {
+      "id": "identical_de",
+      "description": "German number and date formats, every value shown",
+      "xml": "base_en16931.xml",
+      "text": "identical_de.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "identical",
+      "fields": {},
+      "conflicts": []
+    },
+    {
+      "id": "english_format",
+      "description": "English number formats, ISO and English month-name dates",
+      "xml": "base_en16931.xml",
+      "text": "english_format.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "identical",
+      "fields": {},
+      "conflicts": []
+    },
+    {
+      "id": "rounding",
+      "description": "gross total printed 0.01 off: rounding difference (UStAE 14c.1 Abs. 4a S. 3)",
+      "xml": "base_en16931.xml",
+      "text": "rounding.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "tolerated",
+      "fields": {
+        "grand_total": "tolerated",
+        "due_payable": "tolerated"
+      },
+      "conflicts": []
+    },
+    {
+      "id": "rounding_strict",
+      "description": "same with --tolerance 0: no rounding allowed",
+      "xml": "base_en16931.xml",
+      "text": "rounding.txt",
+      "mode": "recipient",
+      "tolerance": "0",
+      "verdict": "deviating",
+      "fields": {
+        "grand_total": "missing",
+        "due_payable": "missing"
+      },
+      "conflicts": [
+        "amount-not-in-xml"
+      ]
+    },
+    {
+      "id": "vat_manipulated",
+      "description": "VAT amount and totals changed in the image (the BMF example of a manipulated VAT amount)",
+      "xml": "base_en16931.xml",
+      "text": "vat_manipulated.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "deviating",
+      "fields": {
+        "vat_1_amount": "missing",
+        "tax_total": "missing",
+        "grand_total": "missing",
+        "due_payable": "missing"
+      },
+      "conflicts": [
+        "amount-not-in-xml",
+        "amount-not-in-xml",
+        "amount-not-in-xml"
+      ]
+    },
+    {
+      "id": "iban_swapped",
+      "description": "image shows a different IBAN (payment fraud pattern)",
+      "xml": "base_en16931.xml",
+      "text": "iban_swapped.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "deviating",
+      "fields": {
+        "payee_iban_1": "missing"
+      },
+      "conflicts": [
+        "iban-not-in-xml"
+      ]
+    },
+    {
+      "id": "iban_added",
+      "description": "image shows a second IBAN that is not in the XML",
+      "xml": "base_en16931.xml",
+      "text": "iban_added.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "deviating",
+      "fields": {},
+      "conflicts": [
+        "iban-not-in-xml"
+      ]
+    },
+    {
+      "id": "transliterated",
+      "description": "seller name transliterated and upper case, item name shortened",
+      "xml": "base_en16931.xml",
+      "text": "transliterated.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "tolerated",
+      "fields": {
+        "seller_name": "tolerated",
+        "line_1_name": "tolerated"
+      },
+      "conflicts": []
+    },
+    {
+      "id": "no_delivery_date",
+      "description": "non-critical value not shown",
+      "xml": "base_en16931.xml",
+      "text": "no_delivery_date.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "tolerated",
+      "fields": {
+        "delivery_date": "missing"
+      },
+      "conflicts": []
+    },
+    {
+      "id": "no_delivery_date_issuer",
+      "description": "issuer mode: every XML value must be shown",
+      "xml": "base_en16931.xml",
+      "text": "no_delivery_date.txt",
+      "mode": "issuer",
+      "tolerance": "0.01",
+      "verdict": "deviating",
+      "fields": {
+        "delivery_date": "missing"
+      },
+      "conflicts": []
+    },
+    {
+      "id": "tax_number_only",
+      "description": "only the tax number is printed; §14(4) Nr. 2 needs one of tax number or VAT id",
+      "xml": "base_en16931.xml",
+      "text": "tax_number_only.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "identical",
+      "fields": {
+        "seller_vat_id": "missing"
+      },
+      "conflicts": []
+    },
+    {
+      "id": "other_vat_id",
+      "description": "image shows a VAT id that differs from the XML",
+      "xml": "base_en16931.xml",
+      "text": "other_vat_id.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "deviating",
+      "fields": {
+        "seller_vat_id": "missing"
+      },
+      "conflicts": [
+        "vat-id-not-in-xml"
+      ]
+    },
+    {
+      "id": "no_invoice_number",
+      "description": "invoice number not shown",
+      "xml": "base_en16931.xml",
+      "text": "no_invoice_number.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "deviating",
+      "fields": {
+        "invoice_number": "missing"
+      },
+      "conflicts": []
+    },
+    {
+      "id": "self_billed_without_note",
+      "description": "self-billed invoice (type 389) without the word Gutschrift (§14(4) Nr. 10)",
+      "xml": "self_billed_389.xml",
+      "text": "identical_de.txt",
+      "mode": "issuer",
+      "tolerance": "0.01",
+      "verdict": "deviating",
+      "fields": {
+        "self_billing_note": "missing"
+      },
+      "conflicts": []
+    },
+    {
+      "id": "self_billed_with_note",
+      "description": "self-billed invoice showing Gutschrift",
+      "xml": "self_billed_389.xml",
+      "text": "self_billed_with_note.txt",
+      "mode": "issuer",
+      "tolerance": "0.01",
+      "verdict": "identical",
+      "fields": {},
+      "conflicts": []
+    },
+    {
+      "id": "zugferd1_basic",
+      "description": "ZUGFeRD 1.0 CrossIndustryDocument syntax",
+      "xml": "zugferd1_basic.xml",
+      "text": "zugferd1_basic.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "identical",
+      "fields": {},
+      "conflicts": []
+    },
+    {
+      "id": "no_text_layer",
+      "description": "no text layer (scanned image)",
+      "xml": "base_en16931.xml",
+      "text": "empty.txt",
+      "mode": "recipient",
+      "tolerance": "0.01",
+      "verdict": "unverifiable",
+      "fields": {},
+      "conflicts": []
+    }
+  ]
+}
